@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Contact & Joc</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#gameBox {
+    width: 100px;
+    height: 100px;
+    background: #38bdf8;
+    position: absolute;
+    cursor: pointer;
+    border-radius: 12px;
+}
+#crown {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 60px;
+    display: none;
+}
+</style>
+</head>
+<body>
+<nav>
+<a href="index.html">Home</a>
+<a href="pagina2.html">Skills</a>
+<a href="pagina3.html">Contact & Joc</a>
+</nav>
+<div class="container">
+<div class="card">
+<h1>Contact</h1>
+<form onsubmit="alert('Mesaj trimis!'); return false;">
+<input type="email" required placeholder="Emailul tău"><br><br>
+<textarea placeholder="Mesaj"></textarea><br><br>
+<button type="submit">Trimite</button>
+</form>
+</div>
+<div class="card">
+<h2>Mini Joc </h2>
+<p id="score">Scor: 0</p>
+<div id="gameBox"></div>
+<div id="crown">👑</div>
+<p>Când ajungi la scor 10, primești o coroană 👑</p>
+</div>
+</div>
+<script>
+let score = 0;
+let box = document.getElementById("gameBox");
+let crown = document.getElementById("crown");
+
+function moveBox() {
+    let x = Math.random() * (window.innerWidth - 120);
+    let y = Math.random() * (window.innerHeight - 120);
+    box.style.left = x + "px";
+    box.style.top = y + "px";
+}
+
+box.onclick = function() {
+    score++;
+    document.getElementById("score").innerText = "Scor: " + score;
+    if (score === 10) {
+        crown.style.display = "block";
+    }
+    moveBox();
+}
+
+moveBox();
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Home</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.marquee-wrapper {
+    overflow: hidden;
+    background: rgba(0,0,0,0.6);
+    padding: 10px 0;
+}
+.marquee-text {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scroll-left 8s linear infinite;
+    color: #38bdf8;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+@keyframes scroll-left {
+    from { transform: translateX(100vw); }
+    to   { transform: translateX(-100%); }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="pagina2.html">Skills</a>
+<a href="pagina3.html">Contact & Joc</a>
+<a href="https://google.com" target="_blank">Link extern</a>
+</nav>
+
+<div class="marquee-wrapper">
+    <span class="marquee-text">lab13</span>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h1>Lab 13</h1>
+<p>Site complet realizat pentru laborator</p>
+</div>
+
+<div class="card">
+<h2>Imagine</h2>
+<img src="https://picsum.photos/600/300">
+</div>
+
+<div class="card">
+<h2>Tabel</h2>
+<table>
+<tr><th>Nume</th><th>Vârstă</th></tr>
+<tr><td>Alex</td><td>21</td></tr>
+<tr><td>Maria</td><td>22</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>Media (HTML5)</h2>
+
+<video width="100%" controls>
+<source src="https://www.w3schools.com/html/mov_bbb.mp4">
+</video>
+
+<br><br>
+
+<audio controls>
+<source src="https://www.w3schools.com/html/horse.mp3">
+</audio>
+
+</div>
+
+<div class="card">
+<h2>Canvas (HTML5)</h2>
+<canvas id="myCanvas" width="200" height="100"></canvas>
+</div>
+
+<div class="card">
+<h2>Video YouTube </h2>
+<iframe width="100%" height="300"
+src="https://www.youtube.com/embed/aqz-KE-bpKQ"></iframe>
+</iframe>
+</div>
+
+</div>
+
+<script>
+let c = document.getElementById("myCanvas");
+let ctx = c.getContext("2d");
+ctx.fillStyle = "#38bdf8";
+ctx.fillRect(20, 20, 150, 50);
+</script>
+
+</body>
+</html>
